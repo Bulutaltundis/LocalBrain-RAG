@@ -1,0 +1,27 @@
+# LocalBrain RAG - Bağımlılıklar
+# Python 3.10+ önerilir
+
+# --- Orkestrasyon (güncel, bölünmüş paketler) ---
+langchain>=0.3.0
+langchain-community>=0.3.0
+langchain-ollama>=0.2.0          # Ollama LLM + (opsiyonel) Ollama embeddings
+langchain-huggingface>=0.1.0     # HuggingFaceEmbeddings güncel paketi
+langchain-chroma>=0.1.4          # Chroma güncel paketi
+langchain-text-splitters>=0.3.0
+
+# --- Vektör DB & Embedding ---
+chromadb>=0.5.0
+sentence-transformers>=3.0.0     # bge-m3 / MiniLM / cross-encoder reranker için
+rank-bm25>=0.2.2                 # hibrit arama (BM25 sparse retriever)
+
+# --- Doküman yükleyiciler ---
+pypdf>=4.0.0                     # PDF
+unstructured>=0.15.0            # genel loader (md, txt vb.)
+markdown>=3.6
+
+# --- Arayüz ---
+streamlit>=1.36.0
+
+# --- Yardımcı ---
+python-dotenv>=1.0.0
+tqdm>=4.66.0

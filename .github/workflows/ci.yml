@@ -1,0 +1,31 @@
+name: CI
+
+# Ollama/GPU gerektirmeyen hafif kontroller: import & derleme.
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python ${{ matrix.python-version }} kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Sözdizimi & derleme kontrolü
+        run: |
+          python -m py_compile config.py cli.py app.py diagnose.py src/*.py
+          echo "✅ Tüm dosyalar derlenebilir"
+
+      - name: config.py import testi
+        run: |
+          python -c "import config; print(config.describe())"

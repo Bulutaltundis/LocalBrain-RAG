@@ -1,0 +1,51 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+
+# --- Ortam ---
+.env
+.env.local
+
+# --- Vektör DB (yeniden üretilebilir, repoya koyma) ---
+db/
+*.chroma
+chroma.sqlite3
+
+# --- Model & embedding cache ---
+.cache/
+.huggingface/
+models/
+*.bin
+*.safetensors
+
+# --- Kullanıcı verisi (örnekler hariç kendi verini koyma) ---
+# data/ klasöründeki örnek dosyalar repoda kalsın; kendi gizli verini ignore et:
+# data/*
+# !data/esp32_power_notes.md
+# !data/deep_sleep_example.ino
+
+# --- IDE / editör ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- İşletim sistemi ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Streamlit ---
+.streamlit/secrets.toml
+
+# --- Loglar ---
+*.log
+logs/
